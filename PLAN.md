@@ -4,28 +4,56 @@ This is the master plan. It tells you **what** to build and **in what order**, a
 
 - `GUIDE.md` = detailed day-by-day steps for Week 1.
 - `PLAN.md` (this file) = the whole journey, Weeks 1–8, up to a live hosted API.
+- `API_CONTRACTS.md` = every endpoint and event: request, response, rules, errors, who can call it.
 - At the start of each new week, ask Claude: **"write the detailed guide for Week N"** to get a `GUIDE.md`-style breakdown for that week.
 
 ---
 
-## 0. Before you start (do this today)
+## 0. Setup ✅ (completed 2026-12-03)
 
-1. **Make the folder a git repo.** It isn't one yet. Run `git init`, make a first commit, and create an empty **GitHub** repository to push to. Your commit history becomes your progress log, and Week 8 CI/CD needs GitHub.
-2. **Install the tools as you need them, not all at once:**
+### Repository
+- Local git repo on branch `main`, first commit `143e8cd`.
+- GitHub (public): https://github.com/BhawnaSingh3010/job-management-platform
+- Logged in with `gh` over HTTPS, so `git push` needs no password.
+- Daily save: `git add .` → `git commit -m "..."` → `git push`.
 
-| When | Tool |
+### Tools installed and verified
+| Week | Tool | Version / status |
+|---|---|---|
+| 1 | JDK | 21.0.8 ✅ |
+| 1 | Maven | 3.9.11 ✅ |
+| 1 | Git + GitHub CLI | 2.48.1 / 2.103.3 ✅ |
+| 2 | Postman (app + VS Code extension) | ✅ |
+| 2 | VS Code: Java pack, Spring Boot pack, YAML, GitLens | ✅ |
+| 3 | PostgreSQL | Docker image `postgres:17-alpine` ✅ (test-ran `SELECT version();`) |
+| 3 | SQLTools + PostgreSQL driver (VS Code) | ✅ |
+| 4 | Redis | Docker image `redis:7-alpine` ✅ |
+| 5 | Kafka | Docker image `apache/kafka:latest` ✅ |
+| 6 | WSL2 + Ubuntu (user `bhawnasingh`) | ✅ |
+| 6 | Docker Desktop (WSL integration on for Ubuntu) | 29.x ✅ |
+| 6 | VS Code: WSL, Containers | ✅ |
+| 7 | AWS CLI | 2.43.2 ✅ (**create the AWS account in Week 7, not before**) |
+| 8 | kubectl / kind | 1.36 / 0.33.0 ✅ |
+
+### Useful commands you learned today
+| Command | What it does |
 |---|---|
-| Week 1 | JDK 21 ✅, Maven ✅, Git, a GitHub account |
-| Week 2 | Postman (or the VS Code REST Client) |
-| Week 3 | PostgreSQL (Docker is easiest; a local install also works), DBeaver or pgAdmin |
-| Week 4 | Redis (via Docker) |
-| Week 5 | Kafka (via Docker) |
-| Week 6 | Docker Desktop (needs WSL2 on Windows) |
-| Week 7 | AWS account, AWS CLI |
-| Week 8 | kubectl, minikube or kind |
+| `gh auth status` | Am I logged in to GitHub? |
+| `git config --global --list` | Show my git name, email, default branch |
+| `docker ps` / `docker ps -a` | Running containers / all containers |
+| `docker images` | Downloaded images |
+| `docker run -d --name X -e VAR=val -p 5432:5432 image` | Start a container in the background |
+| `docker exec -it X psql -U postgres` | Open a SQL prompt inside the Postgres container |
+| `docker stop X` / `docker rm X` | Stop / delete a container (the image stays) |
 
-3. **Daily rhythm (2–3 hours):** about 30 minutes reading, then 1.5–2 hours building, then 15 minutes on interview questions and a commit.
-4. **How to use Claude while learning:**
+### Gotchas we hit (and fixes)
+- **`wsl: command not found`**: you were inside Ubuntu. Use `wsl.exe ...`, or `exit` back to PowerShell.
+- **Docker "permission denied" in Ubuntu**: the session was opened before WSL integration. `exit`, then `wsl` again (or `wsl --shutdown`).
+- **`aws` not recognized after install**: VS Code keeps the old PATH. Restart VS Code fully.
+- Docker Desktop must be **running** (Engine running) before any `docker` command works.
+
+1. **Daily rhythm (2–3 hours):** about 30 minutes reading, then 1.5–2 hours building, then 15 minutes on interview questions and a commit.
+2. **How to use Claude while learning:**
    - "explain X with an example" when you're learning a concept
    - "give me a hint for step N" when you're stuck for more than 20 minutes. Ask for a hint, not the answer.
    - "review step N" when you're done, to get senior-developer feedback on your code
@@ -104,7 +132,7 @@ notification-service (Spring Boot) ──► its own DB table / email log
 
 **Goal:** a console job manager built on the same layers Spring uses: model, repository, service, app.
 
-Do Steps 1–6 in `GUIDE.md`. You are on **Step 1** now (`Job.java` TODOs).
+Do Steps 1–6 in `GUIDE.md`. Setup is done; your next task is **Step 1** (`Job.java` TODOs).
 
 **Extra for this plan:** at the end of the week, also add simple `User` and `Role` model classes (no logic yet). You'll need them in Week 3/4, and it's good practice to design them while OOP is fresh.
 
