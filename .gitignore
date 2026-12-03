@@ -1,0 +1,13 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+data/
+.env
+
+# Created by a VS Code Java-upgrade extension, not part of the project
+.github/modernize/
