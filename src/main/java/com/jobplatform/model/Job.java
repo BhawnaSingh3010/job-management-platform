@@ -38,7 +38,7 @@ public class Job {
             throw new IllegalArgumentException("Company must not be blank");
         }
          if (location == null || location.isBlank()) {
-            throw new IllegalArgumentException("location must not be blank");
+            throw new IllegalArgumentException("Location must not be blank");
         }
         if (salary < 0) {
             throw new IllegalArgumentException("Salary cannot be negative: " + salary);
@@ -61,13 +61,29 @@ public class Job {
     // Setters - decided field by field:
     //   createdAt -> NO setter: it must never change after creation.
     //   status    -> NO setter: changes have rules, so use changeStatus() (TODO 3).
-    //   id        -> NO setter yet: in Step 2 you decide how the repository sets it.
+    //   id        -> setId(), but only ONCE: the repository assigns it when saving,
+    //                and after that it must never change (see setId below).
     //   title, description, company, location, salary -> no setters for now.
     //       Add them only when a feature needs editing (Week 2: PUT /api/jobs/{id}),
     //       and repeat the constructor's validation inside them.
     // ---------------------------------------------------------------
     public Long getId() {
         return id;
+    }
+
+    /**
+     * Called only by the repository when the job is first saved.
+     * An id is the job's identity (equals/hashCode use it), so it can be
+     * set exactly once and never changed or cleared afterwards.
+     */
+    public void setId(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("Id must not be null");
+        }
+        if (this.id != null) {
+            throw new IllegalStateException("Id is already set: " + this.id);
+        }
+        this.id = id;
     }
 
     public String getTitle() {

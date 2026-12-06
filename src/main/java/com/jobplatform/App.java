@@ -2,6 +2,8 @@ package com.jobplatform;
 
 import com.jobplatform.model.Job;
 import com.jobplatform.model.JobStatus;
+import com.jobplatform.repository.InMemoryJobRepository;
+import com.jobplatform.repository.JobRepository;
 
 /**
  * Entry point. In Step 5 this becomes a console menu.
@@ -31,10 +33,24 @@ public class App {
         }
 
         try {
-             new Job("", "Some description", "Acme Tech", "Pune", 1000);
+            new Job("", "Some description", "Acme Tech", "Pune", 1000);
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid job: " + e.getMessage());
-
         }
+        JobRepository repo = new InMemoryJobRepository();
+        Job job1 = repo.save(new Job("Backend Developer", "Build APIs", "Acme Tech", "Pune", 1500000));
+        System.out.println("Saved: " + job1);
+        Job job2 = repo.save(new Job("Frontend Developer", "Build APIs", "Infosys", "BLR", 1800000));
+        System.out.println("Saved: " + job2);
+        Job job3 = repo.save(new Job("Data Engineer", "Build APIs", "TCS", "PUNE", 2000000));
+        System.out.println("Saved: " + job3);
+                System.out.println("Find id 2: " + repo.findById(2L));
+        System.out.println("Find id 99: " + repo.findById(99L));
+        System.out.println("Total jobs: " + repo.findAll().size());
+        System.out.println("Delete id 1: " + repo.deleteById(1L));
+        System.out.println("Delete id 1 again: " + repo.deleteById(1L));
+        System.out.println("Total jobs now: " + repo.findAll().size());
+
     }
+
 }
