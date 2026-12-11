@@ -1,5 +1,6 @@
 package com.jobplatform;
 
+import com.jobplatform.exception.InvalidStatusTransitionException;
 import com.jobplatform.model.Job;
 import com.jobplatform.model.JobStatus;
 import com.jobplatform.repository.InMemoryJobRepository;
@@ -28,7 +29,7 @@ public class App {
         System.out.println("After close:" + job.getStatus());
         try {
             job.changeStatus(JobStatus.OPEN);
-        } catch (IllegalStateException e) {
+        } catch (InvalidStatusTransitionException e) {
             System.out.println("Blocked: " + e.getMessage());
         }
 

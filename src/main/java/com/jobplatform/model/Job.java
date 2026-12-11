@@ -3,6 +3,8 @@ package com.jobplatform.model;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+import com.jobplatform.exception.InvalidStatusTransitionException;
+
 /**
  * STEP 1 - the Job entity. Read GUIDE.md -> Step 1 for the concepts.
  *
@@ -117,15 +119,15 @@ public class Job {
     // ---------------------------------------------------------------
     // TODO 3 - Status changes go through ONE method that enforces the rules.
     // The rule itself lives in JobStatus.canTransitionTo(); this method just asks it.
-    //   bad input (null)          -> IllegalArgumentException
-    //   valid input, wrong state  -> IllegalStateException (e.g. CLOSED -> OPEN)
+    //   bad input (null)          -> InvalidStatusTransitionException
+    //   valid input, wrong state  -> InvalidStatusTransitionException (e.g. CLOSED -> OPEN)
     // ---------------------------------------------------------------
     public void changeStatus(JobStatus newStatus) {
         if (newStatus == null) {
             throw new IllegalArgumentException("New status must not be null");
         }
         if (!status.canTransitionTo(newStatus)) {
-            throw new IllegalStateException(
+            throw new InvalidStatusTransitionException(
                     "Cannot change job status from " + status + " to " + newStatus);
         }
         this.status = newStatus;
